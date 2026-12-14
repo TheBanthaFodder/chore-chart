@@ -20,3 +20,5 @@ ALTER TABLE
     `assigned_chores` ADD CONSTRAINT `assigned_chores_chore_id_foreign` FOREIGN KEY(`chore_id`) REFERENCES `chores`(`chore_id`);
 ALTER TABLE
     `assigned_chores` ADD CONSTRAINT `assigned_chores_location_id_foreign` FOREIGN KEY(`location_id`) REFERENCES `locations`(`location_id`);
+ALTER TABLE `assigned_chores`
+    ADD CONSTRAINT `uq_assigned_chores_chore_location` UNIQUE (`chore_id`, `location_id`);
