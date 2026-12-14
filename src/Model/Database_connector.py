@@ -45,5 +45,5 @@ class Database_conector:
         pass
 
     # Delete Chore Assignment
-    def delete_chore_assignemnt(self, assignment_info):
+    def delete_chore_assignment(self, assignment_info):
         pass
