@@ -34,17 +34,24 @@ class Database_conector:
 
     # CRUD OPERATIONS
 
-    # Create Location
+    # Create Location INSERT
     def add_location(self, location_info):
-        pass
+        query = "INSERT INTO `locations` (`name`, `description`) VALUES (%s, %s)"
+        params = (location_info["name"], location_info["description"])
+        return self._execute_write(query, params)["lastrowid"]
 
-    # Edit Location
+
+    # Edit Location UPDATE
     def edit_location(self, location_info):
-        pass
+        query = "UPDATE `locations` SET `name` = %s, `description` = %s WHERE `location_id` = %s"
+        params = (location_info["name"], location_info["description"], location_info["location_id"])
+        return self._execute_write(query, params)["rowcount"]
 
-    # Delete Location
+    # Delete Location DELETE
     def delete_location(self, location_info):
-        pass
+        query = "DELETE `locations` WHERE `location_id` = %s"
+        params = (location_info["location_id"])
+        return self._execute_write(query, params)["rowcount"]
 
     # Create Chore
     def add_chore(self, chore_info):
