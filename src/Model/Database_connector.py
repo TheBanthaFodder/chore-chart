@@ -1,6 +1,8 @@
 import mysql.connector
 import json
 
+from mysql.connector import Error 
+
 class Database_conector:
     def __init__(self):
         self.db = mysql.connector.connect(
@@ -9,7 +11,28 @@ class Database_conector:
             password="PASSWORD", # Password ommited for obvious reasons
             database="chore_chart"
         )
-        self.cursor = self.db.cursor()
+
+    # Boilerplate
+    def _execute_write(self, query, params):
+        cursor = self.db.cursor()
+        try:
+            cursor.execute(query, params)
+            self.db.commit()
+            return {
+                "lastrowid" : cursor.lastrowid,
+                "rowcount" : cursor.rowcount,
+            }
+        except:
+            self.db.rollback()
+            raise
+        finally:
+            cursor.close()
+
+    def close(self):
+        if self.db and self.db.is_connected():
+            self.db.close()
+
+    # CRUD OPERATIONS
 
     # Create Location
     def add_location(self, location_info):
